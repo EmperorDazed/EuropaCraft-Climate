@@ -1,619 +1,550 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SynopticLab | Weather Editor</title>
 
-    <title>SynopticLab | Weather Editor</title>
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #101821;
+    --panel: #192632;
+    --line: #334552;
+    --ink: #e4edf4;
+    --muted: #9db1c0;
+    --accent: #64c9c4;
+}
 
-    <style>
-        :root {
-            color-scheme: dark;
-            --background: #101821;
-            --panel: #192632;
-            --border: #334552;
-            --text: #e4edf4;
-            --muted: #9db1c0;
-            --accent: #64c9c4;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        * {
-            box-sizing: border-box;
-        }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px system-ui, sans-serif;
+}
 
-        body {
-            margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font: 14px system-ui, sans-serif;
-        }
+header {
+    padding: 17px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
 
-        header {
-            padding: 16px 24px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
+h1 {
+    font-size: 22px;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
 
-        h1 {
-            font-size: 23px;
-            margin: 0;
-        }
+h1 span {
+    color: var(--accent);
+}
 
-        h1 span {
-            color: var(--accent);
-        }
+small, .muted {
+    color: var(--muted);
+}
 
-        small, .muted {
-            color: var(--muted);
-        }
+main {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    min-height: 80vh;
+}
 
-        main {
-            display: grid;
-            grid-template-columns: 255px minmax(0, 1fr);
-            min-height: 90vh;
-        }
+aside {
+    padding: 17px;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+}
 
-        aside {
-            padding: 16px;
-            background: var(--panel);
-            border-right: 1px solid var(--border);
-        }
+section {
+    border-bottom: 1px solid var(--line);
+    padding: 0 0 15px;
+    margin: 0 0 15px;
+}
 
-        section {
-            padding-bottom: 16px;
-            margin-bottom: 16px;
-            border-bottom: 1px solid var(--border);
-        }
+h2 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    color: var(--muted);
+    margin: 0 0 12px;
+}
 
-        h2 {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: var(--muted);
-            margin: 0 0 12px;
-        }
+label {
+    display: block;
+    margin: 10px 0 5px;
+}
 
-        label {
-            display: block;
-            margin: 10px 0 5px;
-        }
+input, select, button {
+    font: inherit;
+    color: var(--ink);
+    background: #101c26;
+    border: 1px solid #425766;
+    border-radius: 5px;
+    padding: 8px;
+    max-width: 100%;
+}
 
-        input, select, button {
-            font: inherit;
-            color: var(--text);
-            background: #101c26;
-            border: 1px solid #425766;
-            border-radius: 5px;
-            padding: 8px;
-            max-width: 100%;
-        }
+input[type=range] {
+    width: 100%;
+    padding: 0;
+    accent-color: var(--accent);
+}
 
-        input[type="number"],
-        input[type="text"],
-        input[type="date"],
-        select {
-            width: 100%;
-        }
+input[type=number],
+input[type=text],
+input[type=date],
+select {
+    width: 100%;
+}
 
-        input[type="range"] {
-            width: 100%;
-            padding: 0;
-            accent-color: var(--accent);
-        }
+button {
+    cursor: pointer;
+}
 
-        input[type="checkbox"] {
-            accent-color: var(--accent);
-        }
+button:hover {
+    border-color: var(--accent);
+}
 
-        button {
-            cursor: pointer;
-        }
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
 
-        button:hover {
-            border-color: var(--accent);
-        }
+button.primary {
+    background: #155c60;
+    border-color: #4ea4a3;
+}
 
-        button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
+.row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
 
-        button.primary {
-            background: #155c60;
-            border-color: #4ea4a3;
-        }
+.row > * {
+    flex: 1;
+}
 
-        .row {
-            display: flex;
-            gap: 7px;
-            flex-wrap: wrap;
-        }
+.workspace {
+    min-width: 0;
+    padding: 16px 20px;
+}
 
-        .row > * {
-            flex: 1;
-        }
+.toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    align-items: center;
+}
 
-        .workspace {
-            min-width: 0;
-            padding: 16px 20px;
-        }
+.toolbar label {
+    margin: 0;
+}
 
-        .toolbar {
-            display: flex;
-            gap: 14px;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
+.map {
+    background: #0c141d;
+    border: 1px solid var(--line);
+    padding: 8px;
+    position: relative;
+}
 
-        .toolbar label {
-            margin: 0;
-        }
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    cursor: crosshair;
+}
 
-        .map {
-            background: #0c141d;
-            border: 1px solid var(--border);
-            padding: 5px;
-        }
+.legend {
+    height: 14px;
+    margin-top: 12px;
+    border: 1px solid var(--line);
+}
 
-        canvas {
-            display: block;
-            width: 100%;
-            height: auto;
-            touch-action: none;
-            cursor: crosshair;
-        }
+.ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+}
 
-        .timeline {
-            padding: 14px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            margin-bottom: 14px;
-        }
+#status {
+    min-height: 38px;
+    padding: 10px 0;
+    color: var(--accent);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
 
-        .timehead {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+#probe {
+    font-variant-numeric: tabular-nums;
+    min-height: 24px;
+    color: var(--muted);
+}
 
-        .timehead strong {
-            font-size: 24px;
-            font-variant-numeric: tabular-nums;
-        }
+.legendP {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    font-size: 11px;
+}
 
-        .timehead .row > * {
-            flex: auto;
-        }
+.swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 4px;
+    border: 1px solid #566;
+}
 
-        .hourmarks {
-            display: grid;
-            grid-template-columns: repeat(24, minmax(0, 1fr));
-            gap: 2px;
-        }
+.note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+}
 
-        .hourmarks button {
-            font-size: 10px;
-            padding: 6px 0;
-            min-width: 0;
-            color: var(--muted);
-            border-color: transparent;
-        }
+details {
+    margin-top: 12px;
+}
 
-        .hourmarks button.edited {
-            color: var(--text);
-            border-bottom-color: var(--accent);
-        }
+.timeline {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
 
-        .hourmarks button.active {
-            color: white;
-            background: #155c60;
-            border-color: var(--accent);
-        }
+.timehead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
 
-        .legend {
-            height: 20px;
-            margin-top: 12px;
-            border: 1px solid var(--border);
-        }
+.timehead h2 {
+    margin-bottom: 5px;
+}
 
-        .ticks {
-            display: flex;
-            justify-content: space-between;
-            color: var(--muted);
-            font-size: 11px;
-            margin-top: 4px;
-        }
+.timehead strong {
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+}
 
-        .legendP {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 14px;
-            font-size: 11px;
-        }
+.timehead #frameStatus {
+    margin-left: 10px;
+    font-size: 12px;
+}
 
-        .swatch {
-            display: inline-block;
-            width: 13px;
-            height: 13px;
-            margin-right: 4px;
-            border: 1px solid #607080;
-            vertical-align: middle;
-        }
+.timehead .row > * {
+    flex: auto;
+}
 
-        #probe {
-            min-height: 25px;
-            padding-top: 8px;
-            color: var(--muted);
-            font-variant-numeric: tabular-nums;
-        }
+.hourmarks {
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    gap: 2px;
+}
 
-        #status {
-            min-height: 38px;
-            padding: 10px 0;
-            color: var(--accent);
-            overflow-wrap: anywhere;
-        }
+.hourmarks button {
+    font-size: 10px;
+    padding: 5px 0;
+    border-color: transparent;
+    color: var(--muted);
+    min-width: 0;
+}
 
-        .note {
-            font-size: 12px;
-            line-height: 1.5;
-            color: var(--muted);
-        }
+.hourmarks button.edited {
+    border-bottom-color: var(--accent);
+    color: var(--ink);
+}
 
-        .full {
-            width: 100%;
-            margin-top: 8px;
-        }
+.hourmarks button.active {
+    background: #155c60;
+    border-color: var(--accent);
+    color: white;
+}
 
-        @media (max-width: 760px) {
-            main {
-                grid-template-columns: 1fr;
-            }
+@media(max-width:760px) {
+    main {
+        grid-template-columns: 1fr;
+    }
 
-            aside {
-                border-right: none;
-            }
+    aside {
+        border-right: 0;
+    }
 
-            .workspace {
-                padding: 10px;
-            }
+    header, .workspace {
+        padding: 12px;
+    }
 
-            .hourmarks {
-                grid-template-columns: repeat(12, minmax(0, 1fr));
-            }
-        }
-    </style>
+    .map {
+        padding: 2px;
+    }
+
+    .hourmarks {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
     <h1>Synoptic<span>Lab</span></h1>
-
     <small>
-        Manual meteorological analysis |
-        30°W–60°E |
-        30°N–90°N |
-        0.25° resolution
+        Manual weather analysis |
+        30°W–60°E / 30°N–90°N |
+        0.25°
     </small>
 </header>
 
 <main>
 
-    <aside>
-
-        <section>
-            <h2>Weather field</h2>
-
-            <label for="layer">Painting layer</label>
-            <select id="layer">
-                <option value="temp">Temperature</option>
-                <option value="precip">Precipitation</option>
-            </select>
-
-            <div id="tempTools">
-
-                <label for="temp">Temperature (°C)</label>
-                <input
-                    id="temp"
-                    type="number"
-                    min="-50"
-                    max="50"
-                    step="0.1"
-                    value="5"
-                >
-
-                <label for="mode">Brush mode</label>
-                <select id="mode">
-                    <option value="absolute">
-                        Set surface temperature
-                    </option>
-
-                    <option value="add">
-                        Add or subtract temperature
-                    </option>
-
-                    <option value="sea">
-                        Sea-level temperature + elevation
-                    </option>
-                </select>
-
-                <label for="lapse">
-                    Lapse rate (°C per 1,000 m)
-                </label>
-
-                <input
-                    id="lapse"
-                    type="number"
-                    min="0"
-                    max="15"
-                    step="0.1"
-                    value="6.5"
-                >
-
-            </div>
-
-            <div id="precipTools" hidden>
-
-                <label for="precip">Precipitation type</label>
-                <select id="precip"></select>
-
-            </div>
-
-            <label for="radius">
-                Brush radius: <span id="radiusLabel">4</span>°
-            </label>
-
-            <input
-                id="radius"
-                type="range"
-                min="0.25"
-                max="18"
-                step="0.25"
-                value="4"
-            >
-
-            <label for="soft">Brush softness</label>
-
-            <input
-                id="soft"
-                type="range"
-                min="0"
-                max="100"
-                value="65"
-            >
-
-            <label for="mask">Geographical mask</label>
-
-            <select id="mask">
-                <option value="all">Land and ocean</option>
-                <option value="land">Land only</option>
-                <option value="ocean">Ocean only</option>
-            </select>
-
-            <div class="row" style="margin-top: 12px">
-                <button id="undo">Undo</button>
-                <button id="redo">Redo</button>
-                <button id="fill">Fill mask</button>
-            </div>
-
-        </section>
-
-        <section>
-
-            <h2>Terrain</h2>
-
-            <button id="elevBtn" class="full">
-                Import elevation grid
-            </button>
-
-            <input
-                id="elevFile"
-                type="file"
-                accept=".json"
-                hidden
-            >
-
-            <p class="note" id="elevStatus">
-                No elevation raster loaded.
-            </p>
-
-            <label>
-                <input type="checkbox" id="showElev">
-                Display elevation
-            </label>
-
-        </section>
-
-        <section>
-
-            <h2>Forecast project</h2>
-
-            <label for="name">Project name</label>
-
-            <input
-                id="name"
-                type="text"
-                maxlength="80"
-                value="Untitled forecast"
-            >
-
-            <label for="date">Forecast date (UTC)</label>
-            <input id="date" type="date">
-
-            <div class="row" style="margin-top: 12px">
-                <button id="export">Export day</button>
-                <button id="exportHour">Export hour</button>
-            </div>
-
-            <button id="import" class="full">
-                Import project
-            </button>
-
-            <input
-                id="file"
-                type="file"
-                accept=".json"
-                hidden
-            >
-
-        </section>
-
-        <section>
-
-            <h2>Remote submissions</h2>
-
-            <button id="save" class="primary full">
-                Submit selected hour
-            </button>
-
-            <label for="code">Retrieval code</label>
-
-            <input
-                id="code"
-                type="text"
-                autocomplete="off"
-            >
-
-            <button id="load" class="full">
-                Retrieve project
-            </button>
-
-            <p class="note">
-                Remote submissions require a server-side API.
-                Local editing and file exports require no account.
-            </p>
-
-        </section>
-
-    </aside>
-
-    <div class="workspace">
-
-        <div class="timeline">
-
-            <div class="timehead">
-
-                <div>
-                    <h2>Forecast timeline</h2>
-
-                    <strong id="hourLabel">00:00 UTC</strong>
-
-                    <div id="frameStatus" class="muted"></div>
-                </div>
-
-                <div class="row">
-
-                    <button id="prevHour">←</button>
-                    <button id="nextHour">→</button>
-
-                    <button id="copyPrevious">
-                        Copy previous hour
-                    </button>
-
-                </div>
-
-            </div>
-
-            <input
-                id="hour"
-                type="range"
-                min="0"
-                max="23"
-                step="1"
-                value="0"
-            >
-
-            <div id="hourmarks" class="hourmarks"></div>
-
-        </div>
-
-        <div class="toolbar">
-
-            <label>
-                <input type="checkbox" id="grid" checked>
-                Coordinate grid
-            </label>
-
-            <label>
-                <input type="checkbox" id="coast" checked>
-                Coastlines
-            </label>
-
-            <label>
-                <input type="checkbox" id="ocean" checked>
-                Land/ocean contrast
-            </label>
-
-            <label>
-                <input type="checkbox" id="overlay" checked>
-                Precipitation overlay
-            </label>
-
-        </div>
-
-        <div class="map">
-
-            <canvas
-                id="canvas"
-                width="1083"
-                height="723"
-                aria-label="Weather map editor"
-            ></canvas>
-
-        </div>
-
-        <div id="probe">
-            Move the pointer over the map to inspect conditions.
-        </div>
-
-        <div class="legend" id="tempLegend"></div>
-
-        <div class="ticks">
-            <span>-50°C</span>
-            <span>-40</span>
-            <span>-30</span>
-            <span>-20</span>
-            <span>-10</span>
-            <span>0</span>
-            <span>10</span>
-            <span>20</span>
-            <span>30</span>
-            <span>40</span>
-            <span>50°C</span>
-        </div>
-
-        <div id="precipLegend" class="legendP"></div>
-
-        <div id="status" role="status">Ready.</div>
-
-        <details>
-            <summary>Data format</summary>
-
-            <p class="note">
-                Grid: 361 columns × 241 rows.
-                Coordinates run west to east and north to south.
-                Each hour contains independent temperature and
-                precipitation fields. Temperature is stored as
-                signed 16-bit integers in tenths of a degree Celsius.
-                Precipitation is stored as an unsigned 8-bit integer.
-                Exports use JSON with Base64-encoded weather fields.
-            </p>
-        </details>
+<aside>
+
+<section>
+    <h2>Weather field</h2>
+
+    <label>Paint layer</label>
+    <select id="layer">
+        <option value="temp">Temperature</option>
+        <option value="precip">Precipitation</option>
+    </select>
+
+    <div id="tempTools">
+
+        <label>Brush temperature (°C)</label>
+        <input id="temp" type="number"
+               min="-50" max="50" step="0.1" value="5">
+
+        <label>Brush mode</label>
+        <select id="mode">
+            <option value="absolute">
+                Set surface temperature
+            </option>
+            <option value="add">
+                Add / subtract temperature
+            </option>
+            <option value="sea">
+                Sea-level temperature + elevation
+            </option>
+        </select>
+
+        <label>Lapse rate (°C/km)</label>
+        <input id="lapse" type="number"
+               min="0" max="15" step="0.1" value="6.5">
 
     </div>
 
+    <div id="precipTools" hidden>
+        <label>Precipitation type</label>
+        <select id="precip"></select>
+    </div>
+
+    <label>
+        Radius: <span id="radiusLabel">4</span>°
+    </label>
+
+    <input id="radius" type="range"
+           min="0.25" max="18" step="0.25" value="4">
+
+    <label>Edge softness</label>
+    <input id="soft" type="range"
+           min="0" max="100" value="65">
+
+    <label>Geographical mask</label>
+    <select id="mask">
+        <option value="all">Land and ocean</option>
+        <option value="land">Land only</option>
+        <option value="ocean">Ocean only</option>
+    </select>
+
+    <div class="row" style="margin-top:12px">
+        <button id="undo">Undo</button>
+        <button id="redo">Redo</button>
+        <button id="fill">Fill mask</button>
+    </div>
+</section>
+
+<section>
+    <h2>Terrain</h2>
+
+    <button id="elevBtn">Import elevation grid</button>
+    <input id="elevFile" type="file" accept=".json" hidden>
+
+    <p class="note" id="elevStatus">
+        No numeric elevation loaded.
+        Sea-level correction disabled.
+    </p>
+
+    <label>
+        <input type="checkbox" id="showElev">
+        Show elevation instead
+    </label>
+</section>
+
+<section>
+    <h2>Forecast</h2>
+
+    <label>Project name</label>
+    <input id="name" type="text"
+           maxlength="80" value="Untitled forecast">
+
+    <label>Forecast date (UTC)</label>
+    <input id="date" type="date">
+
+    <div class="row" style="margin-top:12px">
+        <button id="export">Export day</button>
+        <button id="exportHour">Export hour</button>
+        <button id="import">Import JSON</button>
+        <input id="file" type="file" accept=".json" hidden>
+    </div>
+
+    <button id="save" class="primary"
+            style="width:100%;margin-top:8px">
+        Submit selected hour
+    </button>
+
+    <label>Retrieval code</label>
+    <input id="code" type="text" autocomplete="off">
+
+    <button id="load" style="width:100%;margin-top:7px">
+        Load remote project
+    </button>
+</section>
+
+<p class="note">
+    Local export requires no account.
+    Remote submissions require a configured server.
+    If enabled, source IP addresses are recorded privately
+    for moderation.
+</p>
+
+</aside>
+
+<div class="workspace">
+
+    <div class="timeline">
+
+        <div class="timehead">
+
+            <div>
+                <h2>Forecast timeline - UTC</h2>
+                <strong id="hourLabel">00:00 UTC</strong>
+                <span class="muted" id="frameStatus"></span>
+            </div>
+
+            <div class="row">
+                <button id="prevHour"
+                        aria-label="Previous hour">←</button>
+
+                <button id="nextHour"
+                        aria-label="Next hour">→</button>
+
+                <button id="copyPrevious">
+                    Copy previous hour
+                </button>
+            </div>
+
+        </div>
+
+        <input id="hour" type="range"
+               min="0" max="23" step="1" value="0">
+
+        <div class="hourmarks" id="hourmarks"></div>
+
+    </div>
+
+    <div class="toolbar">
+
+        <label>
+            <input type="checkbox" id="grid" checked>
+            Coordinate grid
+        </label>
+
+        <label>
+            <input type="checkbox" id="coast" checked>
+            Coastlines
+        </label>
+
+        <label>
+            <input type="checkbox" id="ocean" checked>
+            Land/ocean contrast
+        </label>
+
+        <label>
+            <input type="checkbox" id="overlay" checked>
+            Precipitation overlay
+        </label>
+
+    </div>
+
+    <div class="map">
+        <canvas id="canvas" width="1083" height="723"
+                aria-label="Editable weather map"></canvas>
+    </div>
+
+    <div id="probe">
+        Move the pointer over the map to inspect a cell.
+    </div>
+
+    <div class="legend" id="tempLegend"></div>
+
+    <div class="ticks">
+        <span>-50°C</span>
+        <span>-40</span>
+        <span>-30</span>
+        <span>-20</span>
+        <span>-10</span>
+        <span>0</span>
+        <span>10</span>
+        <span>20</span>
+        <span>30</span>
+        <span>40</span>
+        <span>50°C</span>
+    </div>
+
+    <div class="legendP" id="precipLegend"></div>
+
+    <div id="status" role="status">
+        Loading map... If this remains, check that script.js
+        exists in the same directory.
+    </div>
+
+    <details>
+        <summary>File format and usage</summary>
+
+        <p class="note">
+            Day exports contain 24 independent hourly fields.
+            Unedited hours contain 0°C and no precipitation.
+            Rows run north to south and columns west to east.
+            Temperatures are signed little-endian 16-bit
+            integers in tenths of a degree Celsius.
+            Precipitation is stored as unsigned 8-bit integers.
+            Both fields are Base64 encoded.
+            Elevation grids contain 87,001 numerical values
+            in metres above sea level.
+        </p>
+    </details>
+
+</div>
+
 </main>
 
-<script src="./script.js" defer></script>
+<script src="./script.js?v=3"></script>
 
 </body>
 </html>
