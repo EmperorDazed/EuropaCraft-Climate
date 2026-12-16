@@ -1,20 +1,98 @@
 "use strict";
 
+(async function () {
+
+const packed = `
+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
+XQO1wazNUFugrg3Wvy6evNo=
+`;
+
+const bytes = Uint8Array.from(
+    atob(packed.replace(/\s/g, "")),
+    c => c.charCodeAt(0)
+);
+
+const raw = new Uint8Array(
+    await new Response(
+        new Blob([bytes])
+            .stream()
+            .pipeThrough(new DecompressionStream("deflate"))
+    ).arrayBuffer()
+);
+
+if (raw.length !== 90004) {
+    throw Error("Embedded geographical data is incomplete.");
+}
+
 // ============================================================
-// SYNOPTICLAB
-// Geographical domain: 30W - 60E, 30N - 90N
-// Resolution: 0.25 degrees
+// GEOGRAPHICAL DATA
 // ============================================================
 
-const WEST = -30;
-const EAST = 60;
-const NORTH = 90;
-const SOUTH = 30;
-const RESOLUTION = 0.25;
+window.GEO = {
+    mask: btoa(
+        Array.from(
+            raw.subarray(0, 87001),
+            c => String.fromCharCode(c)
+        ).join("")
+    ),
+
+    palette: Array.from(
+        {length: 1001},
+        (_, i) => Array.from(
+            raw.subarray(
+                87001 + i * 3,
+                87004 + i * 3
+            )
+        )
+    ),
+
+    precip: [
+        ["None", [0, 0, 0]],
+        ["Rain - light", [69, 162, 216]],
+        ["Rain - medium", [60, 122, 158]],
+        ["Rain - heavy", [37, 96, 130]],
+        ["Sleet - light", [204, 108, 191]],
+        ["Sleet - medium", [204, 71, 186]],
+        ["Sleet - heavy", [204, 40, 182]],
+        ["Snow - light", [158, 158, 158]],
+        ["Snow - medium", [196, 196, 196]],
+        ["Snow - heavy", [247, 247, 247]],
+        ["Thunder", [255, 216, 0]]
+    ]
+};
 
 const W = 361;
 const H = 241;
 const N = W * H;
+const G = window.GEO;
 
 const $ = id => document.getElementById(id);
 
@@ -28,319 +106,75 @@ raster.height = H;
 const rc = raster.getContext("2d");
 
 // ============================================================
-// EMBEDDED GEOGRAPHICAL DATA
+// DATA UTILITIES
 // ============================================================
 
-const MASK_DATA = `
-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
-`;
+const decode = s => Uint8Array.from(
+    atob(s),
+    c => c.charCodeAt(0)
+);
 
-const PALETTE_DATA = `
-CmhoaApwcHAKd3d3CoeHhwmTk5MKm5ubCqOjowqvr68Kurq6CsTExArg4OAK4tflCuXM6grjxeoK4bbqCd2u6ArZmegK5I75Ct6H
-8grefPQK3G70Ctlq8grYY/IK1E3yCtA38grNKfIKvx/iCbcY2wqqFswKnRS8CpIYrQqFFp4KZhKHCloShwo2EHcKHBB3Ch4Shwoi
-FZYJJRelCigZtQobG8QKHCXOChw3zgocSc4KHFvOChxszgoni84KJ5zOCietzgonvc4JJ87OCifOegomzGYKJsxVCibMNApNzDAK
-XMwwCnvMMAqLzDAKoswwCrLMMArBzDAJzMQwCsy8MArMtDAKzKowCsyiMArMmjAKzJMwCsyLMArMgzAKzHkwCsxxMAnMaTAKzGIw
-CsxaMArMSjAKzDswCswkJAqlHR0KjhkZCn8WFgp1FRUKbRQUCmYSEgleEBAKWRAQClYPDwpPDg4KRwwMCj8LCwowCAgKKAcHCiEF
-BQoZBAQKFgACCRYABAoWAAgKFgALFBYADQ==
-`;
+const encode = a => {
+    let s = "";
 
-const COAST_DATA = `
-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
-`;
-
-// ============================================================
-// DATA DECODING
-// ============================================================
-
-function decodeBase64(value) {
-    return Uint8Array.from(
-        atob(value.replace(/\s/g, "")),
-        character => character.charCodeAt(0)
-    );
-}
-
-function encodeBase64(bytes) {
-    let result = "";
-
-    for (let i = 0; i < bytes.length; i += 8192) {
-        result += String.fromCharCode(
-            ...bytes.subarray(i, i + 8192)
+    for (let i = 0; i < a.length; i += 8192) {
+        s += String.fromCharCode(
+            ...a.subarray(i, i + 8192)
         );
     }
 
-    return btoa(result);
-}
+    return btoa(s);
+};
 
-function binaryReader(encoded) {
-    const bytes = decodeBase64(encoded);
+const mask = decode(G.mask);
 
-    let position = 0;
+const clamp = (v, a, b) =>
+    Math.max(a, Math.min(b, v));
 
-    function byte() {
-        if (position >= bytes.length) {
-            throw new Error("Unexpected end of embedded data.");
-        }
+const status = s => {
+    $("status").textContent = s;
+};
 
-        return bytes[position++];
-    }
-
-    function unsigned() {
-        let value = 0;
-        let shift = 0;
-
-        while (shift <= 28) {
-            const b = byte();
-
-            value += (b & 127) * Math.pow(2, shift);
-
-            if (!(b & 128)) {
-                return value;
-            }
-
-            shift += 7;
-        }
-
-        throw new Error("Invalid embedded integer.");
-    }
-
-    function signed() {
-        const v = unsigned();
-
-        return v % 2 === 0
-            ? v / 2
-            : -(v + 1) / 2;
-    }
-
-    return {
-        byte,
-        unsigned,
-        signed,
-        remaining: () => bytes.length - position
-    };
-}
-
-function loadLandMask() {
-    const reader = binaryReader(MASK_DATA);
-
-    const output = new Uint8Array(N);
-
-    let position = 0;
-    let land = 0;
-
-    while (reader.remaining()) {
-        const length = reader.unsigned();
-
-        if (position + length > N) {
-            throw new Error("Invalid land-mask length.");
-        }
-
-        output.fill(
-            land,
-            position,
-            position + length
-        );
-
-        position += length;
-        land = 1 - land;
-    }
-
-    if (position !== N) {
-        throw new Error("Incomplete land mask.");
-    }
-
-    return output;
-}
-
-function loadTemperaturePalette() {
-    const reader = binaryReader(PALETTE_DATA);
-
-    const output = [];
-
-    while (reader.remaining()) {
-        const length = reader.unsigned();
-
-        const colour = [
-            reader.byte(),
-            reader.byte(),
-            reader.byte()
-        ];
-
-        for (let i = 0; i < length; i++) {
-            output.push(colour);
-        }
-    }
-
-    if (output.length !== 1001) {
-        throw new Error("Invalid temperature palette.");
-    }
-
-    return output;
-}
-
-function loadCoastlines() {
-    const reader = binaryReader(COAST_DATA);
-
-    const output = [];
-
-    while (reader.remaining()) {
-        const count = reader.unsigned();
-
-        const ring = [];
-
-        let longitude = 0;
-        let latitude = 0;
-
-        for (let i = 0; i < count; i++) {
-            longitude += reader.signed();
-            latitude += reader.signed();
-
-            ring.push([
-                longitude / 100,
-                latitude / 100
-            ]);
-        }
-
-        output.push(ring);
-    }
-
-    return output;
-}
-
-const landMask = loadLandMask();
-const temperaturePalette = loadTemperaturePalette();
-const coastlines = loadCoastlines();
-
-// ============================================================
-// PRECIPITATION PALETTE
-// ============================================================
-
-const precipitationPalette = [
-    ["None",             [0, 0, 0]],
-
-    ["Rain - light",     [69, 162, 216]],
-    ["Rain - medium",    [60, 122, 158]],
-    ["Rain - heavy",     [37, 96, 130]],
-
-    ["Sleet - light",    [204, 108, 191]],
-    ["Sleet - medium",   [204, 71, 186]],
-    ["Sleet - heavy",    [204, 40, 182]],
-
-    ["Snow - light",     [158, 158, 158]],
-    ["Snow - medium",    [196, 196, 196]],
-    ["Snow - heavy",     [247, 247, 247]],
-
-    ["Thunder",          [255, 216, 0]]
-];
+const hh = h => String(h).padStart(2, "0");
 
 // ============================================================
 // WEATHER STATE
 // ============================================================
 
-function blankFrame() {
-    return {
-        T: new Int16Array(N),
-        P: new Uint8Array(N),
-        edited: false
-    };
-}
+const blank = () => ({
+    T: new Int16Array(N),
+    P: new Uint8Array(N),
+    edited: false
+});
 
-let frames = Array.from(
-    {length: 24},
-    blankFrame
-);
+let frames = Array.from({length: 24}, blank);
 
-let hour = new Date().getUTCHours();
+let hour = 0;
+let T = frames[0].T;
+let P = frames[0].P;
 
-let T = frames[hour].T;
-let P = frames[hour].P;
-
-let elevation = null;
+let E = null;
 
 let history = [];
 let future = [];
 
 let painting = false;
-let lastPoint = null;
+let last = null;
 let hover = null;
-let renderScheduled = false;
-
-function clamp(value, minimum, maximum) {
-    return Math.max(
-        minimum,
-        Math.min(maximum, value)
-    );
-}
-
-function hh(value) {
-    return String(value).padStart(2, "0");
-}
-
-function status(message) {
-    $("status").textContent = message;
-}
+let scheduled = false;
 
 // ============================================================
-// UNDO / REDO
+// UNDO AND REDO
 // ============================================================
 
-function snapshot(selectedHour = hour) {
-    const frame = frames[selectedHour];
+function snapshot(h = hour) {
+    const f = frames[h];
 
     return {
-        hour: selectedHour,
-        T: frame.T.slice(),
-        P: frame.P.slice(),
-        edited: frame.edited
+        hour: h,
+        T: f.T.slice(),
+        P: f.P.slice(),
+        edited: f.edited
     };
 }
 
@@ -358,54 +192,46 @@ function checkpoint() {
     updateTimeline();
 }
 
-function restore(snapshot) {
-    frames[snapshot.hour] = {
-        T: snapshot.T,
-        P: snapshot.P,
-        edited: snapshot.edited
+function restore(s) {
+    frames[s.hour] = {
+        T: s.T,
+        P: s.P,
+        edited: s.edited
     };
 
-    selectHour(snapshot.hour);
+    selectHour(s.hour);
 }
 
 $("undo").onclick = () => {
-    if (!history.length) {
-        return;
+    if (history.length) {
+        const s = history.pop();
+
+        future.push(snapshot(s.hour));
+        restore(s);
     }
-
-    const previous = history.pop();
-
-    future.push(snapshot(previous.hour));
-
-    restore(previous);
 };
 
 $("redo").onclick = () => {
-    if (!future.length) {
-        return;
+    if (future.length) {
+        const s = future.pop();
+
+        history.push(snapshot(s.hour));
+        restore(s);
     }
-
-    const next = future.pop();
-
-    history.push(snapshot(next.hour));
-
-    restore(next);
 };
 
 // ============================================================
-// HOURLY TIMELINE
+// HOURLY FORECAST TIMELINE
 // ============================================================
 
 function updateTimeline() {
-    $("hourLabel").textContent =
-        `${hh(hour)}:00 UTC`;
 
-    const editedCount = frames.filter(
-        frame => frame.edited
-    ).length;
+    $("hourLabel").textContent =
+        hh(hour) + ":00 UTC";
 
     $("frameStatus").textContent =
-        `${editedCount}/24 hours edited` +
+        frames.filter(f => f.edited).length +
+        "/24 hours edited" +
         (frames[hour].edited ? " | Edited" : " | Blank");
 
     $("hour").value = hour;
@@ -414,36 +240,36 @@ function updateTimeline() {
     $("nextHour").disabled = hour === 23;
     $("copyPrevious").disabled = hour === 0;
 
-    for (let h = 0; h < 24; h++) {
-        const button = $("hourmarks").children[h];
+    for (let i = 0; i < 24; i++) {
 
-        if (!button) {
-            continue;
+        const b = $("hourmarks").children[i];
+
+        if (b) {
+            b.classList.toggle(
+                "active",
+                i === hour
+            );
+
+            b.classList.toggle(
+                "edited",
+                frames[i].edited
+            );
+
+            b.setAttribute(
+                "aria-pressed",
+                String(i === hour)
+            );
         }
-
-        button.classList.toggle(
-            "active",
-            h === hour
-        );
-
-        button.classList.toggle(
-            "edited",
-            frames[h].edited
-        );
-
-        button.setAttribute(
-            "aria-pressed",
-            String(h === hour)
-        );
     }
 }
 
-function selectHour(value) {
+function selectHour(h) {
+
     painting = false;
-    lastPoint = null;
+    last = null;
 
     hour = clamp(
-        Math.round(Number(value) || 0),
+        Math.round(Number(h) || 0),
         0,
         23
     );
@@ -461,15 +287,16 @@ function selectHour(value) {
 }
 
 for (let h = 0; h < 24; h++) {
-    const button = document.createElement("button");
 
-    button.type = "button";
-    button.textContent = hh(h);
-    button.title = `${hh(h)}:00 UTC`;
+    const b = document.createElement("button");
 
-    button.onclick = () => selectHour(h);
+    b.type = "button";
+    b.textContent = hh(h);
+    b.title = hh(h) + ":00 UTC";
 
-    $("hourmarks").appendChild(button);
+    b.onclick = () => selectHour(h);
+
+    $("hourmarks").append(b);
 }
 
 $("hour").oninput = () => {
@@ -485,7 +312,8 @@ $("nextHour").onclick = () => {
 };
 
 $("copyPrevious").onclick = () => {
-    if (hour === 0) {
+
+    if (!hour) {
         return;
     }
 
@@ -494,143 +322,112 @@ $("copyPrevious").onclick = () => {
     T.set(frames[hour - 1].T);
     P.set(frames[hour - 1].P);
 
-    status(
-        `Copied ${hh(hour - 1)}:00 to ${hh(hour)}:00 UTC.`
-    );
-
     draw();
+
+    status(
+        "Copied " + hh(hour - 1) +
+        ":00 into " + hh(hour) +
+        ":00 UTC."
+    );
 };
 
 // ============================================================
 // COLOUR LEGENDS
 // ============================================================
 
-precipitationPalette.forEach(([name, colour], index) => {
-    const option = document.createElement("option");
+G.precip.forEach(([name, color], i) => {
 
-    option.value = index;
-    option.textContent = name;
+    const o = document.createElement("option");
 
-    $("precip").appendChild(option);
+    o.value = i;
+    o.textContent = name;
 
-    if (index === 0) {
-        return;
+    $("precip").append(o);
+
+    if (i) {
+
+        const d = document.createElement("span");
+        const b = document.createElement("i");
+
+        b.className = "swatch";
+        b.style.background = `rgb(${color})`;
+
+        d.append(b, name);
+
+        $("precipLegend").append(d);
     }
-
-    const entry = document.createElement("span");
-    const swatch = document.createElement("i");
-
-    swatch.className = "swatch";
-    swatch.style.background = `rgb(${colour.join(",")})`;
-
-    entry.append(swatch, name);
-
-    $("precipLegend").appendChild(entry);
 });
 
 $("tempLegend").style.background =
     "linear-gradient(to right," +
-    temperaturePalette
-        .filter((colour, index) => index % 20 === 0)
-        .map(colour => `rgb(${colour.join(",")})`)
+    G.palette
+        .filter((_, i) => i % 20 === 0)
+        .map(c => `rgb(${c})`)
         .join(",") +
     ")";
 
 // ============================================================
-// MAP PROJECTION
+// INITIAL FORECAST DATE AND TIME
 // ============================================================
 
-function pixelX(longitude) {
-    return (
-        (longitude - WEST) /
-        (EAST - WEST)
-    ) * canvas.width;
-}
+$("date").value =
+    new Date().toISOString().slice(0, 10);
 
-function pixelY(latitude) {
-    return (
-        (NORTH - latitude) /
-        (NORTH - SOUTH)
-    ) * canvas.height;
-}
+hour = new Date().getUTCHours();
 
-function pointerCoordinates(event) {
-    const bounds = canvas.getBoundingClientRect();
+T = frames[hour].T;
+P = frames[hour].P;
 
-    return {
-        x: clamp(
-            (event.clientX - bounds.left) /
-            bounds.width * (W - 1),
-            0,
-            W - 1
-        ),
-
-        y: clamp(
-            (event.clientY - bounds.top) /
-            bounds.height * (H - 1),
-            0,
-            H - 1
-        )
-    };
-}
+updateTimeline();
 
 // ============================================================
 // MAP RENDERING
 // ============================================================
 
 function draw() {
-    renderScheduled = false;
 
-    const image = rc.createImageData(W, H);
-    const pixels = image.data;
+    scheduled = false;
 
-    const showElevation =
-        $("showElev").checked && elevation !== null;
-
-    const showPrecipitation =
-        $("overlay").checked;
-
-    const differentiateOcean =
-        $("ocean").checked;
+    const im = rc.createImageData(W, H);
+    const a = im.data;
 
     for (let i = 0; i < N; i++) {
-        let colour = temperaturePalette[
+
+        let col = G.palette[
             clamp(T[i] + 500, 0, 1000)
         ];
 
-        if (showElevation) {
-            const height = clamp(
-                elevation[i] / 3500,
-                0,
-                1
-            );
+        if ($("showElev").checked && E) {
 
-            colour = landMask[i]
+            const e = clamp(E[i] / 3500, 0, 1);
+
+            col = mask[i]
                 ? [
-                    55 + 190 * height,
-                    88 + 150 * height,
-                    62 + 150 * height
+                    55 + 190 * e,
+                    88 + 150 * e,
+                    62 + 150 * e
                 ]
                 : [31, 66, 96];
 
-        } else if (showPrecipitation && P[i] > 0) {
-            colour = precipitationPalette[P[i]][1];
+        } else if ($("overlay").checked && P[i]) {
+
+            col = G.precip[P[i]][1];
         }
 
-        const factor =
-            differentiateOcean && !landMask[i]
+        const f =
+            $("ocean").checked &&
+            !mask[i] &&
+            !($("overlay").checked && P[i])
                 ? 0.82
                 : 1;
 
-        const offset = i * 4;
-
-        pixels[offset] = colour[0] * factor;
-        pixels[offset + 1] = colour[1] * factor;
-        pixels[offset + 2] = colour[2] * factor;
-        pixels[offset + 3] = 255;
+        a[i * 4] = col[0] * f;
+        a[i * 4 + 1] = col[1] * f;
+        a[i * 4 + 2] = col[2] * f;
+        a[i * 4 + 3] = 255;
     }
 
-    rc.putImageData(image, 0, 0);
+    rc.putImageData(im, 0, 0);
 
     ctx.imageSmoothingEnabled = true;
 
@@ -642,347 +439,426 @@ function draw() {
         canvas.height
     );
 
+    const px = x =>
+        (x + 30) / 90 * canvas.width;
+
+    const py = y =>
+        (90 - y) / 60 * canvas.height;
+
+    // Geographical coordinate grid.
+
     if ($("grid").checked) {
-        drawCoordinateGrid();
-    }
 
-    if ($("coast").checked) {
-        drawCoastlines();
-    }
+        ctx.strokeStyle = "#d8e4ee45";
+        ctx.lineWidth = 1;
+        ctx.font = "12px system-ui";
+        ctx.fillStyle = "#f2f5f8";
 
-    if (hover) {
-        drawBrushOutline();
-    }
-}
+        for (let x = -20; x <= 60; x += 10) {
 
-function drawCoordinateGrid() {
-    ctx.strokeStyle = "#d8e4ee45";
-    ctx.fillStyle = "#f2f5f8";
+            const p = px(x);
 
-    ctx.lineWidth = 1;
-    ctx.font = "12px system-ui";
+            ctx.beginPath();
+            ctx.moveTo(p, 0);
+            ctx.lineTo(p, canvas.height);
+            ctx.stroke();
 
-    for (let longitude = -20;
-         longitude < EAST;
-         longitude += 10) {
+            ctx.fillText(
+                x === 0
+                    ? "0°"
+                    : Math.abs(x) + "°" +
+                      (x < 0 ? "W" : "E"),
+                p + 3,
+                15
+            );
+        }
 
-        const x = pixelX(longitude);
+        for (let y = 30; y <= 90; y += 10) {
 
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
+            const p = py(y);
 
-        const label = longitude === 0
-            ? "0°"
-            : Math.abs(longitude) + "°" +
-              (longitude < 0 ? "W" : "E");
+            ctx.beginPath();
+            ctx.moveTo(0, p);
+            ctx.lineTo(canvas.width, p);
+            ctx.stroke();
 
-        ctx.fillText(label, x + 3, 15);
-    }
-
-    for (let latitude = SOUTH;
-         latitude <= NORTH;
-         latitude += 10) {
-
-        const y = pixelY(latitude);
-
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
-
-        ctx.fillText(
-            `${latitude}°N`,
-            4,
-            clamp(y - 4, 28, canvas.height - 4)
-        );
-    }
-}
-
-function drawCoastlines() {
-    ctx.strokeStyle = "#10212bd9";
-    ctx.lineWidth = 1.6;
-
-    ctx.beginPath();
-
-    for (const ring of coastlines) {
-        for (let i = 0; i < ring.length; i++) {
-            const [longitude, latitude] = ring[i];
-
-            const x = pixelX(longitude);
-            const y = pixelY(latitude);
-
-            if (i === 0) {
-                ctx.moveTo(x, y);
-            } else {
-                ctx.lineTo(x, y);
-            }
+            ctx.fillText(
+                y + "°N",
+                4,
+                clamp(p - 4, 28, canvas.height - 4)
+            );
         }
     }
 
-    ctx.stroke();
-}
+    // Coastlines derived from the geographical mask.
 
-function drawBrushOutline() {
-    const radius = Number($("radius").value);
+    if ($("coast").checked) {
 
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#10212bd9";
+        ctx.lineWidth = 1.2;
 
-    ctx.beginPath();
+        ctx.beginPath();
 
-    ctx.ellipse(
-        hover.x / (W - 1) * canvas.width,
-        hover.y / (H - 1) * canvas.height,
+        const sx = canvas.width / W;
+        const sy = canvas.height / H;
 
-        radius / (EAST - WEST) * canvas.width,
-        radius / (NORTH - SOUTH) * canvas.height,
+        for (let y = 0; y < H; y++) {
 
-        0,
-        0,
-        Math.PI * 2
-    );
+            for (let x = 0; x < W; x++) {
 
-    ctx.stroke();
+                const i = y * W + x;
+
+                if (
+                    x + 1 < W &&
+                    mask[i] !== mask[i + 1]
+                ) {
+                    ctx.moveTo(
+                        (x + 1) * sx,
+                        y * sy
+                    );
+
+                    ctx.lineTo(
+                        (x + 1) * sx,
+                        (y + 1) * sy
+                    );
+                }
+
+                if (
+                    y + 1 < H &&
+                    mask[i] !== mask[i + W]
+                ) {
+                    ctx.moveTo(
+                        x * sx,
+                        (y + 1) * sy
+                    );
+
+                    ctx.lineTo(
+                        (x + 1) * sx,
+                        (y + 1) * sy
+                    );
+                }
+            }
+        }
+
+        ctx.stroke();
+    }
+
+    // Brush outline.
+
+    if (hover) {
+
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 1.5;
+
+        ctx.beginPath();
+
+        ctx.ellipse(
+            hover.x / (W - 1) * canvas.width,
+            hover.y / (H - 1) * canvas.height,
+
+            Number($("radius").value) /
+                90 * canvas.width,
+
+            Number($("radius").value) /
+                60 * canvas.height,
+
+            0,
+            0,
+            2 * Math.PI
+        );
+
+        ctx.stroke();
+    }
 }
 
 function requestDraw() {
-    if (renderScheduled) {
-        return;
+
+    if (!scheduled) {
+
+        scheduled = true;
+
+        requestAnimationFrame(draw);
     }
-
-    renderScheduled = true;
-
-    requestAnimationFrame(draw);
 }
 
 // ============================================================
-// GEOGRAPHICAL MASKS
+// POINTER COORDINATES
 // ============================================================
 
-function allowed(index) {
-    const selected = $("mask").value;
+function coord(e) {
 
-    if (selected === "land") {
-        return landMask[index] === 1;
-    }
+    const b = canvas.getBoundingClientRect();
 
-    if (selected === "ocean") {
-        return landMask[index] === 0;
-    }
+    return {
 
-    return true;
+        x: clamp(
+            (e.clientX - b.left) /
+            b.width * (W - 1),
+            0,
+            W - 1
+        ),
+
+        y: clamp(
+            (e.clientY - b.top) /
+            b.height * (H - 1),
+            0,
+            H - 1
+        )
+    };
 }
 
 // ============================================================
-// WEATHER PAINTING
+// LAND AND OCEAN MASKING
 // ============================================================
 
-function paintCell(index, weight) {
-    if (!allowed(index)) {
+function allowed(i) {
+
+    return (
+        $("mask").value === "all" ||
+
+        (
+            $("mask").value === "land"
+                ? mask[i] === 1
+                : mask[i] === 0
+        )
+    );
+}
+
+// ============================================================
+// TEMPERATURE AND PRECIPITATION PAINTING
+// ============================================================
+
+function paintCell(i, w) {
+
+    if (!allowed(i)) {
         return;
     }
 
     if ($("layer").value === "precip") {
-        if (weight >= 0.5) {
-            P[index] = Number($("precip").value);
+
+        if (w >= 0.5) {
+            P[i] = Number($("precip").value);
         }
 
         return;
     }
 
-    let temperature = Number($("temp").value) * 10;
+    let v = Number($("temp").value) * 10;
 
-    if (!Number.isFinite(temperature)) {
+    if (!Number.isFinite(v)) {
         return;
     }
 
-    const mode = $("mode").value;
+    const m = $("mode").value;
 
-    if (mode === "sea") {
-        if (!elevation) {
+    if (m === "sea") {
+
+        if (!E) {
             return;
         }
 
-        const lapseRate = clamp(
+        const height = mask[i]
+            ? Math.max(0, E[i])
+            : 0;
+
+        const lapse = clamp(
             Number($("lapse").value) || 0,
             0,
             15
         );
 
-        const metres = landMask[index]
-            ? Math.max(0, elevation[index])
-            : 0;
-
-        temperature -= metres * lapseRate / 100;
+        v -= height * lapse / 100;
     }
 
-    if (mode === "add") {
-        temperature += T[index];
+    if (m === "add") {
+        v = T[i] + v;
     }
 
-    T[index] = Math.round(
+    T[i] = Math.round(
         clamp(
-            T[index] +
-            (temperature - T[index]) * weight,
+            T[i] + (v - T[i]) * w,
             -500,
             500
         )
     );
 }
 
-function brush(point) {
-    const radius =
-        Number($("radius").value) / RESOLUTION;
+function brush(p) {
 
-    const softness =
+    const r =
+        Number($("radius").value) * 4;
+
+    const s =
         Number($("soft").value) / 100;
 
-    const minX = Math.max(
-        0,
-        Math.floor(point.x - radius)
-    );
+    for (
+        let y = Math.max(0, Math.floor(p.y - r));
+        y <= Math.min(H - 1, Math.ceil(p.y + r));
+        y++
+    ) {
 
-    const maxX = Math.min(
-        W - 1,
-        Math.ceil(point.x + radius)
-    );
+        for (
+            let x = Math.max(0, Math.floor(p.x - r));
+            x <= Math.min(W - 1, Math.ceil(p.x + r));
+            x++
+        ) {
 
-    const minY = Math.max(
-        0,
-        Math.floor(point.y - radius)
-    );
+            const d = Math.hypot(
+                x - p.x,
+                y - p.y
+            ) / r;
 
-    const maxY = Math.min(
-        H - 1,
-        Math.ceil(point.y + radius)
-    );
+            if (d <= 1) {
 
-    for (let y = minY; y <= maxY; y++) {
-        for (let x = minX; x <= maxX; x++) {
-            const distance = Math.hypot(
-                x - point.x,
-                y - point.y
-            ) / radius;
+                paintCell(
+                    y * W + x,
 
-            if (distance > 1) {
-                continue;
-            }
-
-            const weight = softness === 0
-                ? 1
-                : clamp(
-                    (1 - distance) / softness,
-                    0,
-                    1
+                    s === 0
+                        ? 1
+                        : clamp((1 - d) / s, 0, 1)
                 );
-
-            paintCell(
-                y * W + x,
-                weight
-            );
+            }
         }
     }
 }
 
+// ============================================================
+// WEATHER INSPECTION
+// ============================================================
+
+function probe(p) {
+
+    const x = Math.round(p.x);
+    const y = Math.round(p.y);
+
+    const i = y * W + x;
+
+    $("probe").textContent =
+        `${(90 - y / 4).toFixed(2)}°N` +
+        ` | ${(-30 + x / 4).toFixed(2)}° longitude` +
+        ` | ${(T[i] / 10).toFixed(1)}°C` +
+        ` | ${G.precip[P[i]][0]}` +
+        ` | ${mask[i] ? "Land" : "Ocean"}` +
+        (E ? ` | ${E[i]} m` : "");
+}
+
 function checkPaint() {
+
     if (
         $("layer").value === "temp" &&
         $("mode").value === "sea" &&
-        !elevation
+        !E
     ) {
+
         status(
-            "Import an elevation raster before using " +
-            "sea-level temperature correction."
+            "Import a numeric elevation grid " +
+            "before using sea-level correction."
         );
 
         return false;
     }
 
-    $("showElev").checked = false;
+    if ($("showElev").checked) {
+        $("showElev").checked = false;
+    }
 
     return true;
 }
 
 // ============================================================
-// MOUSE AND TOUCH CONTROLS
+// MOUSE AND TOUCH INTERACTION
 // ============================================================
 
-canvas.onpointerdown = event => {
-    if (event.button !== 0 || !checkPaint()) {
+canvas.onpointerdown = e => {
+
+    if (e.button !== 0 || !checkPaint()) {
         return;
     }
 
-    canvas.setPointerCapture(event.pointerId);
+    canvas.setPointerCapture(e.pointerId);
 
     checkpoint();
 
     painting = true;
+    last = coord(e);
+    hover = last;
 
-    lastPoint = pointerCoordinates(event);
-    hover = lastPoint;
+    brush(last);
+    probe(last);
 
-    brush(lastPoint);
-    probe(lastPoint);
     requestDraw();
 };
 
-canvas.onpointermove = event => {
-    const point = pointerCoordinates(event);
+canvas.onpointermove = e => {
 
-    hover = point;
+    const p = coord(e);
 
-    if (painting && lastPoint) {
-        const distance = Math.hypot(
-            point.x - lastPoint.x,
-            point.y - lastPoint.y
+    hover = p;
+
+    if (painting && last) {
+
+        const d = Math.hypot(
+            p.x - last.x,
+            p.y - last.y
         );
 
-        if (distance >= 0.5) {
-            const spacing = Math.max(
-                0.5,
-                Number($("radius").value) * 1.5
-            );
+        if (d >= 0.5) {
 
-            const steps = Math.max(
+            const n = Math.max(
                 1,
-                Math.ceil(distance / spacing)
+
+                Math.ceil(
+                    d / Math.max(
+                        0.5,
+                        Number($("radius").value) * 1.5
+                    )
+                )
             );
 
-            for (let i = 1; i <= steps; i++) {
-                brush({
-                    x: lastPoint.x +
-                        (point.x - lastPoint.x) * i / steps,
+            for (let j = 1; j <= n; j++) {
 
-                    y: lastPoint.y +
-                        (point.y - lastPoint.y) * i / steps
+                brush({
+
+                    x: last.x +
+                        (p.x - last.x) * j / n,
+
+                    y: last.y +
+                        (p.y - last.y) * j / n
                 });
             }
 
-            lastPoint = point;
+            last = p;
         }
     }
 
-    probe(point);
+    probe(p);
     requestDraw();
 };
 
-function endPainting() {
-    painting = false;
-    lastPoint = null;
-}
+canvas.onpointerup = canvas.onpointercancel = () => {
 
-canvas.onpointerup = endPainting;
-canvas.onpointercancel = endPainting;
-canvas.onlostpointercapture = endPainting;
+    painting = false;
+    last = null;
+};
+
+canvas.onlostpointercapture = () => {
+
+    painting = false;
+    last = null;
+};
 
 canvas.onpointerleave = () => {
+
     hover = null;
     requestDraw();
 };
 
+// ============================================================
+// INTERFACE CONTROLS
+// ============================================================
+
 $("fill").onclick = () => {
+
     if (!checkPaint()) {
         return;
     }
@@ -996,40 +872,8 @@ $("fill").onclick = () => {
     draw();
 };
 
-// ============================================================
-// WEATHER PROBE
-// ============================================================
-
-function probe(point) {
-    const x = Math.round(point.x);
-    const y = Math.round(point.y);
-
-    const index = y * W + x;
-
-    const latitude = NORTH - y * RESOLUTION;
-    const longitude = WEST + x * RESOLUTION;
-
-    const lonLabel =
-        Math.abs(longitude).toFixed(2) + "°" +
-        (longitude < 0 ? "W" : "E");
-
-    const elevationText = elevation
-        ? ` | ${Math.round(elevation[index])} m`
-        : "";
-
-    $("probe").textContent =
-        `${latitude.toFixed(2)}°N, ${lonLabel}` +
-        ` | ${(T[index] / 10).toFixed(1)}°C` +
-        ` | ${precipitationPalette[P[index]][0]}` +
-        ` | ${landMask[index] ? "Land" : "Ocean"}` +
-        elevationText;
-}
-
-// ============================================================
-// CONTROL EVENTS
-// ============================================================
-
 $("radius").oninput = () => {
+
     $("radiusLabel").textContent =
         $("radius").value;
 
@@ -1037,11 +881,11 @@ $("radius").oninput = () => {
 };
 
 $("layer").onchange = () => {
-    const temperature =
-        $("layer").value === "temp";
 
-    $("tempTools").hidden = !temperature;
-    $("precipTools").hidden = temperature;
+    const t = $("layer").value === "temp";
+
+    $("tempTools").hidden = !t;
+    $("precipTools").hidden = t;
 };
 
 for (const id of [
@@ -1054,160 +898,58 @@ for (const id of [
     $(id).onchange = draw;
 }
 
-document.addEventListener("keydown", event => {
-    if (
-        event.target.matches(
-            "input, textarea, select"
-        )
-    ) {
-        return;
-    }
-
-    if (event.ctrlKey || event.metaKey) {
-        if (event.key.toLowerCase() === "z") {
-            event.preventDefault();
-
-            if (event.shiftKey) {
-                $("redo").click();
-            } else {
-                $("undo").click();
-            }
-        }
-
-        if (event.key.toLowerCase() === "y") {
-            event.preventDefault();
-            $("redo").click();
-        }
-    }
-});
-
 // ============================================================
-// ELEVATION RASTER
-// ============================================================
-
-function validateGrid(project) {
-    if (
-        !project ||
-        project.width !== W ||
-        project.height !== H ||
-        project.resolution !== RESOLUTION ||
-        JSON.stringify(project.bounds) !==
-            "[-30,30,60,90]"
-    ) {
-        throw new Error(
-            "Incompatible geographical grid."
-        );
-    }
-}
-
-function readElevation(values) {
-    if (
-        !Array.isArray(values) ||
-        values.length !== N ||
-        values.some(value =>
-            !Number.isFinite(value) ||
-            value < -12000 ||
-            value > 9000
-        )
-    ) {
-        throw new Error(
-            "Invalid elevation raster."
-        );
-    }
-
-    return Float32Array.from(values);
-}
-
-$("elevBtn").onclick = () => {
-    $("elevFile").click();
-};
-
-$("elevFile").onchange = async () => {
-    try {
-        const file = $("elevFile").files[0];
-
-        if (!file) {
-            return;
-        }
-
-        const project = JSON.parse(
-            await file.text()
-        );
-
-        validateGrid(project);
-
-        elevation = readElevation(
-            project.metres
-        );
-
-        $("elevStatus").textContent =
-            "Elevation loaded: metres above sea level.";
-
-        status(
-            "Elevation corrections are available."
-        );
-
-        draw();
-
-    } catch (error) {
-        status(error.message);
-
-    } finally {
-        $("elevFile").value = "";
-    }
-};
-
-// ============================================================
-// FORECAST EXPORT
+// FORECAST FILE FORMAT
 // ============================================================
 
 function dateValue() {
-    const date = $("date").value;
+
+    const d = $("date").value;
 
     if (
-        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-        !Number.isFinite(Date.parse(date))
+        !/^\d{4}-\d{2}-\d{2}$/.test(d) ||
+        !Number.isFinite(Date.parse(d))
     ) {
-        throw new Error(
-            "Select a valid forecast date."
-        );
+        throw Error("Select a valid UTC date.");
     }
 
-    return date;
+    return d;
 }
 
-function gridMetadata() {
+function grid() {
+
     return {
-        bounds: [WEST, SOUTH, EAST, NORTH],
-        resolution: RESOLUTION,
+        bounds: [-30, 30, 60, 90],
+        resolution: 0.25,
         width: W,
         height: H
     };
 }
 
-function encodeFields(frame) {
-    const temperature = new Uint8Array(N * 2);
+function fields(f) {
 
-    const view = new DataView(
-        temperature.buffer
-    );
+    const b = new Uint8Array(N * 2);
+    const v = new DataView(b.buffer);
 
     for (let i = 0; i < N; i++) {
-        view.setInt16(
+
+        v.setInt16(
             i * 2,
-            frame.T[i],
+            f.T[i],
             true
         );
     }
 
     return {
-        temperature: encodeBase64(temperature),
-        precipitation: encodeBase64(frame.P)
+        temperature: encode(b),
+        precipitation: encode(f.P)
     };
 }
 
-function hourProject() {
+function project() {
+
     return {
+
         format: "synopticlab-1",
 
         name:
@@ -1215,17 +957,20 @@ function hourProject() {
             "Untitled forecast",
 
         validTime:
-            dateValue() + "T" + hh(hour) +
+            dateValue() +
+            "T" + hh(hour) +
             ":00:00Z",
 
-        ...gridMetadata(),
+        ...grid(),
 
-        ...encodeFields(frames[hour])
+        ...fields(frames[hour])
     };
 }
 
 function dayProject() {
+
     return {
+
         format: "synopticlab-day-1",
 
         name:
@@ -1234,230 +979,199 @@ function dayProject() {
 
         date: dateValue(),
 
-        ...gridMetadata(),
+        ...grid(),
 
         selectedHour: hour,
 
-        frames: frames.map((frame, h) => ({
+        frames: frames.map((f, h) => ({
+
             hour: h,
-            edited: frame.edited,
-            ...encodeFields(frame)
+
+            edited: f.edited,
+
+            ...fields(f)
         })),
 
-        ...(elevation
-            ? {elevation: Array.from(elevation)}
+        ...(E
+            ? {elevation: Array.from(E)}
             : {})
     };
 }
 
-function download(project, filename) {
-    const blob = new Blob(
-        [JSON.stringify(project)],
-        {type: "application/json"}
-    );
+// ============================================================
+// IMPORT VALIDATION
+// ============================================================
 
-    const url = URL.createObjectURL(blob);
+function validateGrid(p) {
 
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = filename;
-
-    document.body.appendChild(link);
-
-    link.click();
-    link.remove();
-
-    setTimeout(
-        () => URL.revokeObjectURL(url),
-        1000
-    );
+    if (
+        !p ||
+        p.width !== W ||
+        p.height !== H ||
+        p.resolution !== 0.25 ||
+        JSON.stringify(p.bounds) !==
+            "[-30,30,60,90]"
+    ) {
+        throw Error("Incompatible project grid.");
+    }
 }
 
-$("export").onclick = () => {
-    try {
-        download(
-            dayProject(),
-            `weather-${dateValue()}-24h.json`
-        );
-
-        status(
-            "Exported all 24 forecast hours."
-        );
-
-    } catch (error) {
-        status(error.message);
-    }
-};
-
-$("exportHour").onclick = () => {
-    try {
-        download(
-            hourProject(),
-            `weather-${dateValue()}-${hh(hour)}00Z.json`
-        );
-
-        status(
-            `Exported ${hh(hour)}:00 UTC.`
-        );
-
-    } catch (error) {
-        status(error.message);
-    }
-};
-
-// ============================================================
-// FORECAST IMPORT
-// ============================================================
-
-function readFields(project) {
-    if (
-        typeof project.temperature !== "string" ||
-        typeof project.precipitation !== "string"
-    ) {
-        throw new Error(
-            "Missing weather fields."
-        );
-    }
-
-    const temperature = decodeBase64(
-        project.temperature
-    );
-
-    const precipitation = decodeBase64(
-        project.precipitation
-    );
+function readFields(p) {
 
     if (
-        temperature.length !== N * 2 ||
-        precipitation.length !== N
+        typeof p.temperature !== "string" ||
+        typeof p.precipitation !== "string" ||
+        p.temperature.length !== 232004 ||
+        p.precipitation.length !== 116004
     ) {
-        throw new Error(
-            "Invalid weather field dimensions."
-        );
+        throw Error("Invalid field size.");
     }
 
-    const view = new DataView(
-        temperature.buffer
-    );
+    const b = decode(p.temperature);
+    const r = decode(p.precipitation);
 
-    const decodedTemperature =
-        new Int16Array(N);
+    if (
+        b.length !== N * 2 ||
+        r.length !== N
+    ) {
+        throw Error("Invalid field size.");
+    }
+
+    const d = new DataView(b.buffer);
+    const t = new Int16Array(N);
 
     for (let i = 0; i < N; i++) {
-        decodedTemperature[i] = view.getInt16(
+
+        t[i] = d.getInt16(
             i * 2,
             true
         );
 
         if (
-            decodedTemperature[i] < -500 ||
-            decodedTemperature[i] > 500 ||
-            precipitation[i] >=
-                precipitationPalette.length
+            t[i] < -500 ||
+            t[i] > 500 ||
+            r[i] > 10
         ) {
-            throw new Error(
-                "Invalid weather field value."
-            );
+            throw Error("Invalid field value.");
         }
     }
 
     return {
-        T: decodedTemperature,
-        P: precipitation,
-        edited: project.edited !== false
+        T: t,
+        P: r,
+        edited: p.edited !== false
     };
 }
 
-function installProject(project) {
-    validateGrid(project);
+function readElevation(a) {
 
-    const name = typeof project.name === "string"
-        ? project.name.slice(0, 80)
+    if (
+        !Array.isArray(a) ||
+        a.length !== N ||
+
+        a.some(
+            x =>
+                !Number.isFinite(x) ||
+                x < -12000 ||
+                x > 9000
+        )
+    ) {
+        throw Error("Invalid elevation grid.");
+    }
+
+    return Float32Array.from(a);
+}
+
+// ============================================================
+// FORECAST IMPORT
+// ============================================================
+
+function install(p) {
+
+    validateGrid(p);
+
+    const name = typeof p.name === "string"
+        ? p.name.slice(0, 80)
         : "Untitled forecast";
 
-    if (project.format === "synopticlab-day-1") {
+    if (p.format === "synopticlab-day-1") {
+
         if (
-            !/^\d{4}-\d{2}-\d{2}$/.test(project.date) ||
-            !Number.isFinite(Date.parse(project.date)) ||
-            !Array.isArray(project.frames) ||
-            project.frames.length !== 24
+            !/^\d{4}-\d{2}-\d{2}$/.test(p.date) ||
+            !Number.isFinite(Date.parse(p.date)) ||
+            !Array.isArray(p.frames) ||
+            p.frames.length !== 24
         ) {
-            throw new Error(
-                "Invalid daily forecast."
-            );
+            throw Error("Invalid daily project.");
         }
 
-        const importedFrames =
-            project.frames.map((frame, h) => {
-                if (frame.hour !== h) {
-                    throw new Error(
-                        "Invalid forecast hour sequence."
-                    );
-                }
+        const next = p.frames.map((f, h) => {
 
-                return readFields(frame);
-            });
+            if (f.hour !== h) {
+                throw Error("Invalid hour order.");
+            }
 
-        const importedElevation =
-            project.elevation === undefined
+            return readFields(f);
+        });
+
+        const elevation =
+            p.elevation === undefined
                 ? null
-                : readElevation(project.elevation);
+                : readElevation(p.elevation);
 
-        frames = importedFrames;
-        elevation = importedElevation;
+        frames = next;
+        E = elevation;
 
-        $("date").value = project.date;
+        $("elevStatus").textContent = E
+
+            ? "Elevation loaded from project - metres."
+
+            : "No numeric elevation loaded. " +
+              "Sea-level correction disabled.";
+
+        $("date").value = p.date;
         $("name").value = name;
-
-        $("elevStatus").textContent = elevation
-            ? "Elevation loaded from forecast."
-            : "No elevation raster loaded.";
 
         history = [];
         future = [];
 
-        selectHour(project.selectedHour);
+        selectHour(p.selectedHour);
 
         return;
     }
 
     if (
-        project.format !== "synopticlab-1" ||
-        typeof project.validTime !== "string" ||
+        p.format !== "synopticlab-1" ||
+        typeof p.validTime !== "string" ||
         !Number.isFinite(
-            Date.parse(project.validTime)
+            Date.parse(p.validTime)
         )
     ) {
-        throw new Error(
-            "Unsupported forecast format."
-        );
+        throw Error("Invalid project format.");
     }
 
-    const importedFrame = readFields(project);
+    const f = readFields(p);
 
-    const iso = new Date(
-        project.validTime
-    ).toISOString();
+    const iso =
+        new Date(p.validTime).toISOString();
 
-    const importedDate = iso.slice(0, 10);
-    const importedHour = Number(
+    const h = Number(
         iso.slice(11, 13)
     );
 
-    if ($("date").value !== importedDate) {
+    if ($("date").value !== iso.slice(0, 10)) {
+
         frames = Array.from(
             {length: 24},
-            blankFrame
+            blank
         );
 
         history = [];
         future = [];
 
     } else {
-        history.push(
-            snapshot(importedHour)
-        );
+
+        history.push(snapshot(h));
 
         if (history.length > 25) {
             history.shift();
@@ -1466,20 +1180,84 @@ function installProject(project) {
         future = [];
     }
 
-    frames[importedHour] = importedFrame;
+    frames[h] = f;
 
-    $("date").value = importedDate;
+    $("date").value = iso.slice(0, 10);
     $("name").value = name;
 
-    selectHour(importedHour);
+    selectHour(h);
 }
+
+// ============================================================
+// LOCAL FILE EXPORT
+// ============================================================
+
+function download(p, filename) {
+
+    const u = URL.createObjectURL(
+
+        new Blob(
+            [JSON.stringify(p)],
+            {type: "application/json"}
+        )
+    );
+
+    const a = document.createElement("a");
+
+    a.href = u;
+    a.download = filename;
+
+    a.click();
+
+    setTimeout(
+        () => URL.revokeObjectURL(u),
+        1000
+    );
+}
+
+$("export").onclick = () => {
+
+    try {
+
+        download(
+            dayProject(),
+            "weather-" + dateValue() + "-24h.json"
+        );
+
+        status("Exported all 24 UTC hours.");
+
+    } catch (e) {
+
+        status(e.message);
+    }
+};
+
+$("exportHour").onclick = () => {
+
+    try {
+
+        download(
+            project(),
+            "weather-" + dateValue() +
+            "-" + hh(hour) + "00Z.json"
+        );
+
+        status("Exported selected hour.");
+
+    } catch (e) {
+
+        status(e.message);
+    }
+};
 
 $("import").onclick = () => {
     $("file").click();
 };
 
 $("file").onchange = async () => {
+
     try {
+
         const file = $("file").files[0];
 
         if (!file) {
@@ -1487,26 +1265,62 @@ $("file").onchange = async () => {
         }
 
         if (file.size > 16 * 1024 * 1024) {
-            throw new Error(
-                "Forecast exceeds 16 MiB."
-            );
+            throw Error("Project exceeds 16 MiB.");
         }
 
-        const project = JSON.parse(
-            await file.text()
+        install(
+            JSON.parse(await file.text())
         );
 
-        installProject(project);
+        status("Project imported.");
 
-        status(
-            "Forecast imported successfully."
-        );
+    } catch (e) {
 
-    } catch (error) {
-        status(error.message);
+        status(e.message);
 
     } finally {
+
         $("file").value = "";
+    }
+};
+
+// ============================================================
+// ELEVATION RASTER IMPORT
+// ============================================================
+
+$("elevBtn").onclick = () => {
+    $("elevFile").click();
+};
+
+$("elevFile").onchange = async () => {
+
+    try {
+
+        const p = JSON.parse(
+            await $("elevFile").files[0].text()
+        );
+
+        validateGrid(p);
+
+        E = readElevation(p.metres);
+
+        $("elevStatus").textContent =
+            "Elevation loaded - metres above sea level.";
+
+        draw();
+
+        status(
+            "Elevation loaded. Corrections apply " +
+            "to new sea-level brush strokes only."
+        );
+
+    } catch (e) {
+
+        status(e.message);
+
+    } finally {
+
+        $("elevFile").value = "";
     }
 };
 
@@ -1514,49 +1328,52 @@ $("file").onchange = async () => {
 // OPTIONAL REMOTE SUBMISSION API
 // ============================================================
 
-const STATIC_HOST =
-    location.protocol === "file:" ||
-    location.hostname.endsWith(".github.io");
+async function remote(url, options) {
 
-async function remoteRequest(url, options) {
-    if (STATIC_HOST) {
-        throw new Error(
+    if (
+        location.protocol === "file:" ||
+        location.hostname.endsWith(".github.io")
+    ) {
+        throw Error(
             "Static hosting has no submission server. " +
-            "Export your forecast as JSON instead."
+            "Export a JSON file instead."
         );
     }
 
-    const response = await fetch(
-        url,
-        options
-    );
+    const res = await fetch(url, options);
 
     let data;
 
     try {
-        data = await response.json();
+
+        data = await res.json();
 
     } catch {
-        throw new Error(
-            "Remote submission API unavailable."
+
+        throw Error(
+            "Remote API unavailable. " +
+            "Deploy the Pages Functions first."
         );
     }
 
-    if (!response.ok) {
-        throw new Error(
-            data.error || "Remote request failed."
-        );
+    if (!res.ok) {
+        throw Error(data.error || "Request failed.");
     }
 
     return data;
 }
 
 $("save").onclick = async () => {
-    $("save").disabled = true;
+
+    const b = $("save");
+
+    b.disabled = true;
 
     try {
-        const result = await remoteRequest(
+
+        const d = await remote(
             "/api/projects",
+
             {
                 method: "POST",
 
@@ -1564,77 +1381,87 @@ $("save").onclick = async () => {
                     "Content-Type": "application/json"
                 },
 
-                body: JSON.stringify(hourProject())
+                body: JSON.stringify(project())
             }
         );
 
-        $("code").value = result.code;
+        $("code").value = d.code;
 
         status(
-            "Submitted for review. Retrieval code: " +
-            result.code
+            "Submitted for review. Keep this " +
+            "private retrieval code: " + d.code
         );
 
-    } catch (error) {
-        status(error.message);
+    } catch (e) {
+
+        status(e.message);
 
     } finally {
-        $("save").disabled = STATIC_HOST;
+
+        b.disabled = false;
     }
 };
 
 $("load").onclick = async () => {
+
     try {
-        const code = $("code").value.trim();
 
-        if (!code) {
-            throw new Error(
-                "Enter a retrieval code."
-            );
-        }
-
-        const result = await remoteRequest(
+        const d = await remote(
             "/api/projects?code=" +
-            encodeURIComponent(code)
+            encodeURIComponent(
+                $("code").value.trim()
+            )
         );
 
-        installProject(result.project);
+        install(d.project);
 
         status(
-            "Forecast retrieved. Status: " +
-            result.status
+            "Project retrieved - " + d.status
         );
 
-    } catch (error) {
-        status(error.message);
+    } catch (e) {
+
+        status(e.message);
     }
 };
 
 // ============================================================
-// INITIALISATION
+// START EDITOR
 // ============================================================
 
-$("date").value =
-    new Date().toISOString().slice(0, 10);
+draw();
 
-if (STATIC_HOST) {
+if (
+    location.protocol === "file:" ||
+    location.hostname.endsWith(".github.io")
+) {
+
     $("save").disabled = true;
     $("load").disabled = true;
     $("code").disabled = true;
 
     $("save").title =
-        "Requires a deployed server-side API.";
+        $("load").title =
+            "Requires a deployed submission API.";
 
     status(
-        "Static mode. Drawing and local saves are available. " +
-        "Initial weather fields are blank."
+        "Static mode: drawing and local export work. " +
+        "Remote submissions need a backend. " +
+        "Initial fields are blank, not observed weather."
     );
 
 } else {
+
     status(
-        "Ready. Initial weather fields are blank."
+        "Ready. Initial fields are blank, " +
+        "not observed weather."
     );
 }
 
-updateTimeline();
-draw();
+})().catch(error => {
+
+    document.getElementById("status").textContent =
+        "Initialisation failed: " + error.message;
+
+    console.error(error);
+});
