@@ -1,1018 +1,619 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EuropaCraft Weather Studio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-:root{
-  --bg:#0c1217;
-  --panel:#121a21;
-  --panel2:#17222b;
-  --line:#2d3d49;
-  --text:#eef4f7;
-  --muted:#98aab6;
-  --accent:#e2b951;
-  --danger:#b95f5f;
-}
+    <title>SynopticLab | Weather Editor</title>
 
-*{
-  box-sizing:border-box;
-}
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #101821;
+            --panel: #192632;
+            --border: #334552;
+            --text: #e4edf4;
+            --muted: #9db1c0;
+            --accent: #64c9c4;
+        }
 
-html,
-body{
-  margin:0;
-  height:100%;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-button,
-select,
-input{
-  font:inherit;
-}
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font: 14px system-ui, sans-serif;
+        }
 
-body{
-  overflow:hidden;
-}
+        header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
 
-.app{
-  height:100%;
-  display:flex;
-  flex-direction:column;
-}
+        h1 {
+            font-size: 23px;
+            margin: 0;
+        }
 
-.top{
-  height:70px;
-  padding:10px 14px;
-  background:#0f171e;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-}
+        h1 span {
+            color: var(--accent);
+        }
 
-.title{
-  font-size:18px;
-  font-weight:800;
-}
+        small, .muted {
+            color: var(--muted);
+        }
 
-.subtitle{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:3px;
-}
+        main {
+            display: grid;
+            grid-template-columns: 255px minmax(0, 1fr);
+            min-height: 90vh;
+        }
 
-.topstats{
-  display:flex;
-  gap:24px;
-}
+        aside {
+            padding: 16px;
+            background: var(--panel);
+            border-right: 1px solid var(--border);
+        }
 
-.stat small{
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  text-transform:uppercase;
-  letter-spacing:.12em;
-}
+        section {
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
 
-.stat b{
-  font-size:12px;
-}
+        h2 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--muted);
+            margin: 0 0 12px;
+        }
 
-.layout{
-  flex:1;
-  min-height:0;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 330px;
-}
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
 
-.left{
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  border-right:1px solid var(--line);
-}
+        input, select, button {
+            font: inherit;
+            color: var(--text);
+            background: #101c26;
+            border: 1px solid #425766;
+            border-radius: 5px;
+            padding: 8px;
+            max-width: 100%;
+        }
 
-.toolbar{
-  padding:8px;
-  background:var(--panel);
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex-wrap:wrap;
-}
+        input[type="number"],
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+        }
 
-.btn,
-.select,
-.field input,
-.field select{
-  border:1px solid var(--line);
-  background:#0f171d;
-  color:var(--text);
-  border-radius:6px;
-  min-height:34px;
-  padding:6px 10px;
-}
+        input[type="range"] {
+            width: 100%;
+            padding: 0;
+            accent-color: var(--accent);
+        }
 
-.btn{
-  cursor:pointer;
-}
+        input[type="checkbox"] {
+            accent-color: var(--accent);
+        }
 
-.btn:hover{
-  border-color:#547085;
-}
+        button {
+            cursor: pointer;
+        }
 
-.btn.active{
-  background:var(--accent);
-  border-color:#f3cf75;
-  color:#171207;
-  font-weight:800;
-}
+        button:hover {
+            border-color: var(--accent);
+        }
 
-.btn.danger{
-  border-color:#794545;
-}
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
 
-.btn:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-}
+        button.primary {
+            background: #155c60;
+            border-color: #4ea4a3;
+        }
 
-.mapWrap{
-  position:relative;
-  flex:1;
-  min-height:0;
-  background:#12303e;
-}
+        .row {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
 
-.mapWrap canvas{
-  width:100%;
-  height:100%;
-  display:block;
-  cursor:crosshair;
-  touch-action:none;
-}
+        .row > * {
+            flex: 1;
+        }
 
-.hint,
-.coords{
-  position:absolute;
-  bottom:8px;
-  background:rgba(6,11,15,.82);
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:5px;
-  padding:5px 7px;
-  font-size:10px;
-  pointer-events:none;
-}
+        .workspace {
+            min-width: 0;
+            padding: 16px 20px;
+        }
 
-.hint{
-  left:8px;
-  max-width:70%;
-}
+        .toolbar {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
 
-.coords{
-  right:8px;
-}
+        .toolbar label {
+            margin: 0;
+        }
 
-.timeline{
-  padding:8px 10px 10px;
-  background:var(--panel);
-  border-top:1px solid var(--line);
-}
+        .map {
+            background: #0c141d;
+            border: 1px solid var(--border);
+            padding: 5px;
+        }
 
-.timeRow{
-  display:grid;
-  grid-template-columns:auto minmax(180px,1fr) 185px;
-  gap:8px;
-  align-items:center;
-}
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            touch-action: none;
+            cursor: crosshair;
+        }
 
-.jumps{
-  display:flex;
-  gap:4px;
-}
+        .timeline {
+            padding: 14px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            margin-bottom: 14px;
+        }
 
-.jumps .btn{
-  min-height:30px;
-  padding:4px 7px;
-  font-size:11px;
-}
+        .timehead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
-.timeRow input[type=range]{
-  width:100%;
-}
+        .timehead strong {
+            font-size: 24px;
+            font-variant-numeric: tabular-nums;
+        }
 
-.dt{
-  width:100%;
-  border:1px solid var(--line);
-  background:#0f171d;
-  color:var(--text);
-  border-radius:6px;
-  min-height:34px;
-  padding:5px 7px;
-}
+        .timehead .row > * {
+            flex: auto;
+        }
 
-.scale{
-  margin-top:4px;
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:9px;
-}
+        .hourmarks {
+            display: grid;
+            grid-template-columns: repeat(24, minmax(0, 1fr));
+            gap: 2px;
+        }
 
-.side{
-  overflow:auto;
-  background:var(--panel);
-}
+        .hourmarks button {
+            font-size: 10px;
+            padding: 6px 0;
+            min-width: 0;
+            color: var(--muted);
+            border-color: transparent;
+        }
 
-.panel{
-  padding:11px;
-  border-bottom:1px solid var(--line);
-}
+        .hourmarks button.edited {
+            color: var(--text);
+            border-bottom-color: var(--accent);
+        }
 
-.panel h2{
-  font-size:13px;
-  margin:0 0 8px;
-}
+        .hourmarks button.active {
+            color: white;
+            background: #155c60;
+            border-color: var(--accent);
+        }
 
-.help{
-  font-size:10px;
-  line-height:1.45;
-  color:var(--muted);
-}
+        .legend {
+            height: 20px;
+            margin-top: 12px;
+            border: 1px solid var(--border);
+        }
 
-.field{
-  margin-top:8px;
-}
+        .ticks {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
 
-.field label{
-  display:block;
-  font-size:10px;
-  color:var(--muted);
-  margin-bottom:3px;
-}
+        .legendP {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            font-size: 11px;
+        }
 
-.field select,
-.field input{
-  width:100%;
-}
+        .swatch {
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            margin-right: 4px;
+            border: 1px solid #607080;
+            vertical-align: middle;
+        }
 
-.grid2{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-}
+        #probe {
+            min-height: 25px;
+            padding-top: 8px;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
 
-.wxgrid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6px;
-  margin-top:7px;
-}
+        #status {
+            min-height: 38px;
+            padding: 10px 0;
+            color: var(--accent);
+            overflow-wrap: anywhere;
+        }
 
-.wx{
-  border:1px solid #293944;
-  background:var(--panel2);
-  border-radius:6px;
-  padding:7px;
-}
+        .note {
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
 
-.wx.wide{
-  grid-column:1/-1;
-}
+        .full {
+            width: 100%;
+            margin-top: 8px;
+        }
 
-.wx small{
-  display:block;
-  color:var(--muted);
-  font-size:8px;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-}
+        @media (max-width: 760px) {
+            main {
+                grid-template-columns: 1fr;
+            }
 
-.wx b{
-  display:block;
-  font-size:12px;
-  margin-top:2px;
-}
+            aside {
+                border-right: none;
+            }
 
-.objects{
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  max-height:160px;
-  overflow:auto;
-}
+            .workspace {
+                padding: 10px;
+            }
 
-.obj{
-  display:flex;
-  justify-content:space-between;
-  width:100%;
-  gap:8px;
-  align-items:center;
-  text-align:left;
-  border:1px solid #293944;
-  background:var(--panel2);
-  color:var(--text);
-  border-radius:5px;
-  padding:6px 7px;
-  cursor:pointer;
-}
-
-.obj.selected{
-  border-color:var(--accent);
-}
-
-.obj small{
-  color:var(--muted);
-}
-
-.row{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-}
-
-.statusBox{
-  font-size:10px;
-  line-height:1.4;
-  padding:7px;
-  background:#0f171d;
-  border:1px solid #30434f;
-  border-radius:6px;
-}
-
-.footer{
-  min-height:34px;
-  padding:8px 11px;
-  background:#0e151b;
-  border-top:1px solid var(--line);
-  color:var(--muted);
-  font-size:10px;
-}
-
-@media(max-width:900px){
-  body{
-    overflow:auto;
-  }
-
-  .app{
-    height:auto;
-    min-height:100%;
-  }
-
-  .layout{
-    grid-template-columns:1fr;
-  }
-
-  .left{
-    min-height:760px;
-  }
-
-  .side{
-    border-top:1px solid var(--line);
-  }
-
-  .timeRow{
-    grid-template-columns:1fr;
-  }
-
-  .mapWrap{
-    min-height:520px;
-  }
-}
-</style>
+            .hourmarks {
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="app">
-
-  <header class="top">
-
-    <div>
-      <div class="title">
-        EuropaCraft Weather Studio
-      </div>
-
-      <div class="subtitle">
-        Draw the atmospheric setup. Temperature and precipitation are calculated.
-      </div>
-    </div>
-
-    <div class="topstats">
-
-      <div class="stat">
-        <small>Viewing</small>
-        <b id="currentTime">Starting…</b>
-      </div>
-
-      <div class="stat">
-        <small>Plan</small>
-        <b id="planRange">Starting…</b>
-      </div>
-
-      <div class="stat">
-        <small>State</small>
-        <b id="planState">NOT DONE</b>
-      </div>
-
-    </div>
-
-  </header>
-
-
-  <div class="layout">
-
-    <main class="left">
-
-      <div class="toolbar">
-
-        <button
-          class="btn active"
-          data-tool="inspect"
-        >
-          Inspect
-        </button>
-
-        <button
-          class="btn"
-          data-tool="air"
-        >
-          ↝ Draw Air
-        </button>
-
-        <button
-          class="btn"
-          data-tool="high"
-        >
-          + High
-        </button>
-
-        <button
-          class="btn"
-          data-tool="low"
-        >
-          + Low
-        </button>
-
-        <button
-          class="btn active"
-          id="finishAir"
-          hidden
-        >
-          Finish Air
-        </button>
-
-        <button
-          class="btn danger"
-          id="cancelAir"
-          hidden
-        >
-          Cancel
-        </button>
-
-        <select
-          class="select"
-          id="layer"
-        >
-
-          <option value="synoptic">
-            Synoptic
-          </option>
-
-          <option value="temperature">
-            Temperature
-          </option>
-
-          <option value="anomaly">
-            Temperature anomaly
-          </option>
-
-          <option value="precip">
-            Precipitation
-          </option>
-
-          <option value="moisture">
-            Moisture
-          </option>
-
-          <option value="elevation">
-            Elevation
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <div class="mapWrap">
-
-        <canvas id="map"></canvas>
-
-        <div
-          class="hint"
-          id="mapHint"
-        >
-          Starting weather engine…
-        </div>
-
-        <div
-          class="coords"
-          id="coords"
-        >
-          —
-        </div>
-
-      </div>
-
-
-      <div class="timeline">
-
-        <div class="timeRow">
-
-          <div class="jumps">
-
-            <button
-              class="btn"
-              id="m6"
-            >
-              −6h
-            </button>
-
-            <button
-              class="btn"
-              id="m1"
-            >
-              −1h
-            </button>
-
-            <button
-              class="btn"
-              id="p1"
-            >
-              +1h
-            </button>
-
-            <button
-              class="btn"
-              id="p6"
-            >
-              +6h
-            </button>
-
-          </div>
-
-          <input
-            id="timeSlider"
-            type="range"
-            min="0"
-            max="2000"
-            step="1"
-            value="0"
-          >
-
-          <input
-            id="timeInput"
-            class="dt"
-            type="datetime-local"
-            step="60"
-          >
-
-        </div>
-
-        <div class="scale">
-
-          <span id="timeStart">
-            —
-          </span>
-
-          <span id="timeMiddle">
-            NOT DONE · editable
-          </span>
-
-          <span id="timeEnd">
-            —
-          </span>
-
-        </div>
-
-      </div>
-
-    </main>
-
-
-    <aside class="side">
-
-      <section class="panel">
-
-        <h2>Air stream</h2>
-
-        <div class="help">
-          Choose the source air and draw its route.
-          You do not paint temperature anomalies or precipitation.
-        </div>
-
-        <div class="field">
-
-          <label>
-            Air source
-          </label>
-
-          <select id="airType">
-
-            <option value="arctic">
-              Arctic
-            </option>
-
-            <option value="polar_maritime">
-              Polar maritime
-            </option>
-
-            <option value="atlantic">
-              Atlantic maritime
-            </option>
-
-            <option value="continental">
-              Continental
-            </option>
-
-            <option value="mediterranean">
-              Mediterranean
-            </option>
-
-            <option value="tropical">
-              Tropical / North African
-            </option>
-
-          </select>
-
-        </div>
-
-
-        <div class="grid2">
-
-          <div class="field">
-
-            <label>
-              Intensity
-            </label>
-
-            <select id="airIntensity">
-
-              <option value="gentle">
-                Gentle
-              </option>
-
-              <option
-                value="normal"
-                selected
-              >
-                Normal
-              </option>
-
-              <option value="strong">
-                Strong
-              </option>
-
-              <option value="extreme">
-                Extreme
-              </option>
-
+<header>
+    <h1>Synoptic<span>Lab</span></h1>
+
+    <small>
+        Manual meteorological analysis |
+        30°W–60°E |
+        30°N–90°N |
+        0.25° resolution
+    </small>
+</header>
+
+<main>
+
+    <aside>
+
+        <section>
+            <h2>Weather field</h2>
+
+            <label for="layer">Painting layer</label>
+            <select id="layer">
+                <option value="temp">Temperature</option>
+                <option value="precip">Precipitation</option>
             </select>
 
-          </div>
+            <div id="tempTools">
 
+                <label for="temp">Temperature (°C)</label>
+                <input
+                    id="temp"
+                    type="number"
+                    min="-50"
+                    max="50"
+                    step="0.1"
+                    value="5"
+                >
 
-          <div class="field">
+                <label for="mode">Brush mode</label>
+                <select id="mode">
+                    <option value="absolute">
+                        Set surface temperature
+                    </option>
 
-            <label>
-              Width
+                    <option value="add">
+                        Add or subtract temperature
+                    </option>
+
+                    <option value="sea">
+                        Sea-level temperature + elevation
+                    </option>
+                </select>
+
+                <label for="lapse">
+                    Lapse rate (°C per 1,000 m)
+                </label>
+
+                <input
+                    id="lapse"
+                    type="number"
+                    min="0"
+                    max="15"
+                    step="0.1"
+                    value="6.5"
+                >
+
+            </div>
+
+            <div id="precipTools" hidden>
+
+                <label for="precip">Precipitation type</label>
+                <select id="precip"></select>
+
+            </div>
+
+            <label for="radius">
+                Brush radius: <span id="radiusLabel">4</span>°
             </label>
 
-            <select id="airWidth">
-
-              <option value="350">
-                Narrow
-              </option>
-
-              <option
-                value="650"
-                selected
-              >
-                Normal
-              </option>
-
-              <option value="950">
-                Broad
-              </option>
-
-              <option value="1300">
-                Very broad
-              </option>
-
-            </select>
-
-          </div>
-
-        </div>
-
-
-        <div class="field">
-
-          <label>
-            Travel time
-          </label>
-
-          <select id="airDuration">
-
-            <option value="12">
-              12 hours
-            </option>
-
-            <option value="24">
-              24 hours
-            </option>
-
-            <option
-              value="36"
-              selected
+            <input
+                id="radius"
+                type="range"
+                min="0.25"
+                max="18"
+                step="0.25"
+                value="4"
             >
-              36 hours
-            </option>
 
-            <option value="48">
-              48 hours
-            </option>
+            <label for="soft">Brush softness</label>
 
-            <option value="72">
-              72 hours
-            </option>
+            <input
+                id="soft"
+                type="range"
+                min="0"
+                max="100"
+                value="65"
+            >
 
-            <option value="120">
-              5 days
-            </option>
+            <label for="mask">Geographical mask</label>
 
-          </select>
-
-        </div>
-
-      </section>
-
-
-      <section class="panel">
-
-        <h2>Pressure</h2>
-
-        <div class="grid2">
-
-          <div class="field">
-
-            <label>
-              Strength
-            </label>
-
-            <select id="pressureStrength">
-
-              <option value="weak">
-                Weak
-              </option>
-
-              <option
-                value="normal"
-                selected
-              >
-                Normal
-              </option>
-
-              <option value="strong">
-                Strong
-              </option>
-
-              <option value="extreme">
-                Extreme
-              </option>
-
+            <select id="mask">
+                <option value="all">Land and ocean</option>
+                <option value="land">Land only</option>
+                <option value="ocean">Ocean only</option>
             </select>
 
-          </div>
+            <div class="row" style="margin-top: 12px">
+                <button id="undo">Undo</button>
+                <button id="redo">Redo</button>
+                <button id="fill">Fill mask</button>
+            </div>
 
+        </section>
 
-          <div class="field">
+        <section>
+
+            <h2>Terrain</h2>
+
+            <button id="elevBtn" class="full">
+                Import elevation grid
+            </button>
+
+            <input
+                id="elevFile"
+                type="file"
+                accept=".json"
+                hidden
+            >
+
+            <p class="note" id="elevStatus">
+                No elevation raster loaded.
+            </p>
 
             <label>
-              Duration
+                <input type="checkbox" id="showElev">
+                Display elevation
             </label>
 
-            <select id="pressureDuration">
+        </section>
 
-              <option value="24">
-                24h
-              </option>
+        <section>
 
-              <option value="48">
-                48h
-              </option>
+            <h2>Forecast project</h2>
 
-              <option
-                value="72"
-                selected
-              >
-                72h
-              </option>
+            <label for="name">Project name</label>
 
-              <option value="120">
-                5 days
-              </option>
+            <input
+                id="name"
+                type="text"
+                maxlength="80"
+                value="Untitled forecast"
+            >
 
-            </select>
+            <label for="date">Forecast date (UTC)</label>
+            <input id="date" type="date">
 
-          </div>
+            <div class="row" style="margin-top: 12px">
+                <button id="export">Export day</button>
+                <button id="exportHour">Export hour</button>
+            </div>
 
-        </div>
+            <button id="import" class="full">
+                Import project
+            </button>
 
-      </section>
+            <input
+                id="file"
+                type="file"
+                accept=".json"
+                hidden
+            >
 
+        </section>
 
-      <section class="panel">
+        <section>
 
-        <h2>Inspected weather</h2>
+            <h2>Remote submissions</h2>
 
-        <div
-          class="help"
-          id="where"
-        >
-          Click the map.
-        </div>
+            <button id="save" class="primary full">
+                Submit selected hour
+            </button>
 
-        <div class="wxgrid">
+            <label for="code">Retrieval code</label>
 
-          <div class="wx">
-            <small>Temperature</small>
-            <b id="wxTemp">—</b>
-          </div>
+            <input
+                id="code"
+                type="text"
+                autocomplete="off"
+            >
 
-          <div class="wx">
-            <small>Anomaly</small>
-            <b id="wxAnom">—</b>
-          </div>
+            <button id="load" class="full">
+                Retrieve project
+            </button>
 
-          <div class="wx">
-            <small>Pressure</small>
-            <b id="wxPressure">—</b>
-          </div>
+            <p class="note">
+                Remote submissions require a server-side API.
+                Local editing and file exports require no account.
+            </p>
 
-          <div class="wx">
-            <small>Wind</small>
-            <b id="wxWind">—</b>
-          </div>
-
-          <div class="wx">
-            <small>Cloud</small>
-            <b id="wxCloud">—</b>
-          </div>
-
-          <div class="wx">
-            <small>Moisture</small>
-            <b id="wxMoisture">—</b>
-          </div>
-
-          <div class="wx wide">
-            <small>Precipitation</small>
-            <b id="wxPrecip">—</b>
-          </div>
-
-          <div class="wx">
-            <small>Snow depth</small>
-            <b id="wxSnow">—</b>
-          </div>
-
-          <div class="wx">
-            <small>Elevation</small>
-            <b id="wxElevation">—</b>
-          </div>
-
-        </div>
-
-      </section>
-
-
-      <section class="panel">
-
-        <h2>Active systems</h2>
-
-        <div
-          class="objects"
-          id="objects"
-        >
-          <div class="help">
-            None.
-          </div>
-        </div>
-
-        <div
-          class="row"
-          style="margin-top:7px"
-        >
-
-          <button
-            class="btn danger"
-            id="deleteSelected"
-            disabled
-          >
-            Delete selected
-          </button>
-
-        </div>
-
-      </section>
-
-
-      <section class="panel">
-
-        <h2>Plan state</h2>
-
-        <div class="statusBox">
-          DONE means reviewed but still editable.
-          LOCKED means the period is read-only.
-        </div>
-
-        <div
-          class="row"
-          style="margin-top:7px"
-        >
-
-          <button
-            class="btn"
-            id="markDone"
-          >
-            Mark through here Done
-          </button>
-
-          <button
-            class="btn"
-            id="lockThrough"
-          >
-            Lock through here
-          </button>
-
-        </div>
-
-      </section>
-
-
-      <section class="panel">
-
-        <h2>Save</h2>
-
-        <div class="row">
-
-          <button
-            class="btn"
-            id="save"
-          >
-            Save locally
-          </button>
-
-          <button
-            class="btn"
-            id="export"
-          >
-            Export JSON
-          </button>
-
-          <button
-            class="btn danger"
-            id="reset"
-          >
-            Reset
-          </button>
-
-        </div>
-
-      </section>
+        </section>
 
     </aside>
 
-  </div>
+    <div class="workspace">
 
+        <div class="timeline">
 
-  <footer
-    class="footer"
-    id="message"
-  >
-    Starting…
-  </footer>
+            <div class="timehead">
 
-</div>
+                <div>
+                    <h2>Forecast timeline</h2>
 
-<script src="europacraft-weather.js?v=4"></script>
+                    <strong id="hourLabel">00:00 UTC</strong>
+
+                    <div id="frameStatus" class="muted"></div>
+                </div>
+
+                <div class="row">
+
+                    <button id="prevHour">←</button>
+                    <button id="nextHour">→</button>
+
+                    <button id="copyPrevious">
+                        Copy previous hour
+                    </button>
+
+                </div>
+
+            </div>
+
+            <input
+                id="hour"
+                type="range"
+                min="0"
+                max="23"
+                step="1"
+                value="0"
+            >
+
+            <div id="hourmarks" class="hourmarks"></div>
+
+        </div>
+
+        <div class="toolbar">
+
+            <label>
+                <input type="checkbox" id="grid" checked>
+                Coordinate grid
+            </label>
+
+            <label>
+                <input type="checkbox" id="coast" checked>
+                Coastlines
+            </label>
+
+            <label>
+                <input type="checkbox" id="ocean" checked>
+                Land/ocean contrast
+            </label>
+
+            <label>
+                <input type="checkbox" id="overlay" checked>
+                Precipitation overlay
+            </label>
+
+        </div>
+
+        <div class="map">
+
+            <canvas
+                id="canvas"
+                width="1083"
+                height="723"
+                aria-label="Weather map editor"
+            ></canvas>
+
+        </div>
+
+        <div id="probe">
+            Move the pointer over the map to inspect conditions.
+        </div>
+
+        <div class="legend" id="tempLegend"></div>
+
+        <div class="ticks">
+            <span>-50°C</span>
+            <span>-40</span>
+            <span>-30</span>
+            <span>-20</span>
+            <span>-10</span>
+            <span>0</span>
+            <span>10</span>
+            <span>20</span>
+            <span>30</span>
+            <span>40</span>
+            <span>50°C</span>
+        </div>
+
+        <div id="precipLegend" class="legendP"></div>
+
+        <div id="status" role="status">Ready.</div>
+
+        <details>
+            <summary>Data format</summary>
+
+            <p class="note">
+                Grid: 361 columns × 241 rows.
+                Coordinates run west to east and north to south.
+                Each hour contains independent temperature and
+                precipitation fields. Temperature is stored as
+                signed 16-bit integers in tenths of a degree Celsius.
+                Precipitation is stored as an unsigned 8-bit integer.
+                Exports use JSON with Base64-encoded weather fields.
+            </p>
+        </details>
+
+    </div>
+
+</main>
+
+<script src="./script.js" defer></script>
 
 </body>
 </html>
